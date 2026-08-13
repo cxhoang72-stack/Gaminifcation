@@ -1,1148 +1,224 @@
 <!DOCTYPE html>
-<html lang="vi" class="h-full">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài Dạy Đọc Hiểu: Sống Xanh & Bảo Vệ Môi Trường</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom scrollbars for clean classroom view */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(16, 185, 129, 0.4);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(16, 185, 129, 0.7);
-        }
-        .text-size-sm { font-size: 0.9rem; line-height: 1.5; }
-        .text-size-base { font-size: 1.05rem; line-height: 1.7; }
-        .text-size-lg { font-size: 1.25rem; line-height: 1.8; }
-        .text-size-xl { font-size: 1.45rem; line-height: 1.9; }
-
-        .vocab-highlight {
-            background-color: rgba(253, 224, 71, 0.4);
-            border-bottom: 2px solid #eab308;
-            padding: 0 4px;
-            border-radius: 3px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .vocab-highlight:hover {
-            background-color: rgba(250, 204, 21, 0.8);
-        }
-        .dark .vocab-highlight {
-            background-color: rgba(234, 179, 8, 0.3);
-            color: #fef08a;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 1: Life Stories We Admire - Vocab Game</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+    .card { background: white; border-radius: 16px; padding: 20px; width: 100%; max-width: 450px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; }
+    h2 { color: #1e3a8a; margin-bottom: 15px; font-size: 20px; }
+    input, select { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    button:active { background: #1d4ed8; }
+    .hidden { display: none; }
+    .hint { color: #475569; font-size: 15px; margin: 10px 0 20px; min-height: 40px; background: #f8fafc; padding: 8px; border-radius: 6px; }
+    .word-box, .letters-box { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 50px; margin-bottom: 15px; padding: 5px; }
+    .word-box { border-bottom: 2px dashed #94a3b8; }
+    .btn-letter { width: 42px; height: 42px; background: #e2e8f0; color: #1e293b; border-radius: 8px; font-size: 18px; font-weight: bold; border: 1px solid #cbd5e1; display: flex; justify-content: center; align-items: center; }
+    .btn-letter.used { visibility: hidden; }
+    .btn-answer { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .status { margin-top: 10px; font-weight: bold; }
+  </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 h-full flex flex-col font-sans transition-colors duration-200">
+<body>
 
-    <!-- Top Navigation Header -->
-    <header class="bg-emerald-700 dark:bg-slate-950 text-white shadow-lg sticky top-0 z-50 flex-none">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            
-            <!-- Brand / Lesson Title -->
-            <div class="flex items-center space-x-3">
-                <div class="bg-emerald-500 text-white p-2 rounded-lg shadow-inner">
-                    <i class="fa-solid fa-leaf text-xl"></i>
-                </div>
-                <div>
-                    <span class="text-xs font-semibold tracking-wider uppercase text-emerald-200">BUỔI 2: READING COMPREHENSION</span>
-                    <h1 class="text-lg md:text-xl font-bold leading-tight">ĐỌC HIỂU: SỐNG XANH VÀ BẢO VỆ MÔI TRƯỜNG</h1>
-                </div>
-            </div>
+<div class="card">
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="login-screen">
+    <h2>ĐĂNG NHẬP CHƠI GAME</h2>
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 10px;">Unit 1: Life Stories We Admire</p>
+    <input type="text" id="student-name" placeholder="Nhập Họ và Tên..." required>
+    <select id="student-class">
+      <option value="">-- Chọn Lớp --</option>
+      <option value="12A1">12A1</option>
+      <option value="12A2">12A2</option>
+      <option value="12A3">12A3</option>
+      <option value="12A4">12A4</option>
+    </select>
+    <button onclick="startGame()">BẮT ĐẦU CHƠI</button>
+  </div>
 
-            <!-- Global Presentation Tools -->
-            <div class="flex items-center space-x-2 bg-emerald-800/80 dark:bg-slate-800/80 p-1.5 rounded-xl border border-emerald-600/50">
-                
-                <!-- Font Resizer -->
-                <div class="flex items-center px-2 border-r border-emerald-600/50 space-x-1">
-                    <span class="text-xs text-emerald-200 mr-1 hidden sm:inline"><i class="fa-solid fa-font"></i> Chữ:</span>
-                    <button onclick="changeFontSize(-1)" title="Giảm cỡ chữ" class="w-7 h-7 flex items-center justify-center bg-emerald-700 hover:bg-emerald-600 rounded text-xs font-bold transition">A-</button>
-                    <button onclick="resetFontSize()" title="Cỡ chữ chuẩn" class="w-7 h-7 flex items-center justify-center bg-emerald-700 hover:bg-emerald-600 rounded text-xs font-bold transition">100%</button>
-                    <button onclick="changeFontSize(1)" title="Tăng cỡ chữ" class="w-7 h-7 flex items-center justify-center bg-emerald-700 hover:bg-emerald-600 rounded text-xs font-bold transition">A+</button>
-                </div>
+  <!-- MÀN HÌNH GAME -->
+  <div id="game-screen" class="hidden">
+    <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b;">
+      <span id="progress">Câu: 1/10</span>
+      <span id="score-text">Điểm: 0</span>
+    </div>
+    <div class="hint" id="hint-text">Gợi ý...</div>
+    
+    <!-- Ô từ học sinh đã chọn -->
+    <div class="word-box" id="answer-box"></div>
+    <!-- Ô các chữ cái xáo trộn -->
+    <div class="letters-box" id="scramble-box"></div>
 
-                <!-- Speech Speed Selector -->
-                <div class="flex items-center px-2 border-r border-emerald-600/50 space-x-1">
-                    <span class="text-xs text-emerald-200 mr-1 hidden sm:inline"><i class="fa-solid fa-gauge-high"></i> Đọc:</span>
-                    <select id="speechRateSelect" class="bg-emerald-900 dark:bg-slate-900 text-xs rounded px-1.5 py-1 text-white border border-emerald-600 focus:outline-none">
-                        <option value="0.8">0.8x (Chậm)</option>
-                        <option value="1.0" selected>1.0x (Nhanh vừa)</option>
-                        <option value="1.2">1.2x (Chuẩn)</option>
-                    </select>
-                </div>
+    <button style="background: #e11d48;" onclick="resetCurrentWord()">Làm lại câu này</button>
+  </div>
 
-                <!-- Timer Tool -->
-                <div class="flex items-center px-2 border-r border-emerald-600/50 space-x-2">
-                    <button id="timerBtn" onclick="toggleTimer()" class="flex items-center space-x-1.5 text-xs bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-2.5 py-1 rounded transition shadow-sm">
-                        <i class="fa-solid fa-stopwatch"></i>
-                        <span id="timerDisplay">05:00</span>
-                    </button>
-                    <button onclick="resetTimer()" title="Đặt lại đồng hồ" class="text-emerald-200 hover:text-white text-xs">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
-                </div>
+  <!-- MÀN HÌNH KẾT QUẢ -->
+  <div id="result-screen" class="hidden">
+    <h2>HOÀN THÀNH BÀI THI!</h2>
+    <p style="font-size: 18px; margin: 15px 0;">Số điểm của bạn: <b id="final-score" style="color: #2563eb;">0</b>/10</p>
+    <p id="sending-status" class="status" style="color: #d97706;">Đang gửi kết quả về giáo viên...</p>
+  </div>
+</div>
 
-                <!-- Dark Mode Toggle -->
-                <button onclick="toggleDarkMode()" class="p-1.5 text-emerald-200 hover:text-white rounded-lg transition" title="Đổi chế độ sáng/tối">
-                    <i id="darkModeIcon" class="fa-solid fa-moon text-base"></i>
-                </button>
-            </div>
-        </div>
+<script>
+  // ĐƯỜNG LINK GOOGLE APPS SCRIPT CỦA BẠN
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbkYce3V6vGhaImlvXgOLVRvrOc1KN-QnYRa76uzxHsKn4BuCVeAtglrpw4VnCatQj6Q/exec";
 
-        <!-- Section Navigation Tabs -->
-        <div class="bg-emerald-800 dark:bg-slate-900 border-t border-emerald-600/40 px-4">
-            <div class="max-w-7xl mx-auto flex space-x-1 overflow-x-auto py-1 text-sm font-medium no-scrollbar">
-                <button onclick="switchTab('passage1')" id="tab-passage1" class="nav-tab px-4 py-2 rounded-lg whitespace-nowrap transition flex items-center space-x-2 bg-emerald-600 text-white shadow">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Đoạn Mẫu 1 (Part 4)</span>
-                </button>
-                <button onclick="switchTab('passage2')" id="tab-passage2" class="nav-tab px-4 py-2 rounded-lg whitespace-nowrap transition flex items-center space-x-2 text-emerald-100 hover:bg-emerald-700/60">
-                    <i class="fa-solid fa-book-bookmark"></i>
-                    <span>Đoạn Mẫu 2 (Part 5)</span>
-                </button>
-                <button onclick="switchTab('practice1')" id="tab-practice1" class="nav-tab px-4 py-2 rounded-lg whitespace-nowrap transition flex items-center space-x-2 text-emerald-100 hover:bg-emerald-700/60">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Luyện Tập 1</span>
-                </button>
-                <button onclick="switchTab('practice2')" id="tab-practice2" class="nav-tab px-4 py-2 rounded-lg whitespace-nowrap transition flex items-center space-x-2 text-emerald-100 hover:bg-emerald-700/60">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Luyện Tập 2 (Nâng cao)</span>
-                </button>
-                <button onclick="switchTab('summary')" id="tab-summary" class="nav-tab px-4 py-2 rounded-lg whitespace-nowrap transition flex items-center space-x-2 text-amber-300 hover:bg-emerald-700/60 ml-auto">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span>Tổng Kết & Đáp Án</span>
-                </button>
-            </div>
-        </div>
-    </header>
+  const vocabList = [
+    { word: "ACHIEVEMENT", hint: "Thành tựu, thành tích đạt được trong đời" },
+    { word: "ATTEND", hint: "Đi học hoặc tham dự một ngôi trường, sự kiện" },
+    { word: "CHILDHOOD", hint: "Giai đoạn thời thơ ấu của một người" },
+    { word: "ADMIRE", hint: "Tôn trọng, ngưỡng mộ ai đó" },
+    { word: "GENIUS", hint: "Một người cực kỳ thông minh, thiên tài" },
+    { word: "MARRIAGE", hint: "Cuộc hôn nhân, đời sống vợ chồng" },
+    { word: "ADOPT", hint: "Nhận một đứa trẻ làm con nuôi" },
+    { word: "PASS AWAY", hint: "Cụm từ lịch sự có nghĩa là qua đời, chết" },
+    { word: "DROP OUT", hint: "Bỏ học giữa chừng trước khi tốt nghiệp" },
+    { word: "DEVOTE", hint: "Cống hiến hết mình (thời gian, cuộc đời) cho cái gì" }
+  ];
 
-    <!-- Main Content Dynamic Container -->
-    <main class="flex-1 overflow-hidden relative">
-        <div id="contentContainer" class="h-full max-w-7xl mx-auto p-3 sm:p-4">
-            <!-- Content will be injected dynamically via JavaScript -->
-        </div>
-    </main>
+  let currentIndex = 0;
+  let score = 0;
+  let studentName = "";
+  let studentClass = "";
+  let currentScrambled = [];
+  let userSelection = [];
 
-    <script>
-        // Data structure containing vocabulary, readings, questions, and explanations
-        const lessonData = {
-            passage1: {
-                title: "Đoạn Văn Mẫu 1 (Part 4 – 8 câu)",
-                subtitle: "Năng lượng tái tạo và Nhiên liệu hóa thạch",
-                vocab: [
-                    { word: "renewable", ipa: "/rɪˈnjuːəbl/", type: "adj", meaning: "có thể tái tạo", example: "Solar and wind are renewable energy sources." },
-                    { word: "fossil fuel", ipa: "/ˈfɑːsl fjuːəl/", type: "n", meaning: "nhiên liệu hóa thạch", example: "Burning fossil fuels releases carbon dioxide into the air." },
-                    { word: "emit", ipa: "/ɪˈmɪt/", type: "v", meaning: "thải ra, phát ra", example: "Factories emit harmful gases into the atmosphere." },
-                    { word: "harness", ipa: "/ˈhɑːrnɪs/", type: "v", meaning: "khai thác, tận dụng", example: "Engineers are learning to harness the power of ocean waves." },
-                    { word: "non-renewable", ipa: "/nɑːn rɪˈnjuːəbl/", type: "adj", meaning: "không thể tái tạo", example: "Coal and oil are non-renewable resources that will eventually run out." },
-                    { word: "generate", ipa: "/ˈdʒenəreɪt/", type: "v", meaning: "tạo ra, sản sinh", example: "Wind turbines generate electricity without producing pollution." },
-                    { word: "geothermal", ipa: "/ˌdʒiːoʊˈθɜːrml/", type: "adj", meaning: "địa nhiệt", example: "Geothermal plants tap into heat stored deep underground." },
-                    { word: "fluctuate", ipa: "/ˈflʌktʃueɪt/", type: "v", meaning: "dao động, biến động", example: "Renewable energy output can fluctuate depending on the weather." },
-                    { word: "outweigh", ipa: "/ˌaʊtˈweɪ/", type: "v", meaning: "vượt trội hơn, lớn hơn so với", example: "The benefits of renewable energy far outweigh its short-term costs." }
-                ],
-                textHtml: `
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 1]</span> For over a century, the world has relied heavily on fossil fuels such as coal, oil, and natural gas to generate electricity and power vehicles. Although these fuels are effective, burning <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">them</span> emits huge amounts of carbon dioxide, a gas that traps heat in the atmosphere and contributes to global warming. <span class="underline decoration-emerald-500 decoration-2">Because fossil fuels are non-renewable, meaning they take millions of years to form and cannot be replaced quickly, scientists warn that current supplies will eventually run out.</span></p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 2]</span> As a result, many countries are now investing heavily in renewable energy sources instead. Solar panels harness sunlight and convert it directly into electricity, while wind turbines use moving air to spin blades connected to generators. Hydropower plants, meanwhile, capture the energy of flowing rivers by directing it through turbines. Geothermal plants, less common but equally promising, tap into heat stored deep underground to produce steam that drives electricity generators. Unlike fossil fuels, these sources can be used again and again without depleting the planet's natural resources.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 3]</span> Switching to renewable energy is not without challenges, however. Building solar farms and wind turbines requires substantial upfront investment, and energy production can <span class="bg-indigo-100 dark:bg-indigo-950 font-semibold px-1 rounded text-indigo-700 dark:text-indigo-300">fluctuate</span> depending on weather conditions such as cloud cover or calm winds. Critics also point out that manufacturing solar panels and batteries requires mining rare minerals, which can create its own environmental problems if not managed responsibly. Despite these obstacles, most experts agree that the long-term environmental and economic benefits of renewable energy far <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">outweigh</span> the short-term difficulties of the transition.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 4]</span> Looking ahead, many governments have set ambitious targets to reduce their reliance on fossil fuels within the next few decades. Some nations aim to generate the majority of their electricity from renewable sources by 2050, while others are investing in large-scale battery storage to solve the problem of inconsistent supply. Whether or not these targets are met will likely depend on continued technological innovation, international cooperation, and sustained public support for clean energy policies.</p>
-                `,
-                questions: [
-                    {
-                        id: 1,
-                        question: "What is the main idea of the passage?",
-                        options: [
-                            "A. The invention of the first solar panel.",
-                            "B. The shift from fossil fuels to renewable energy, along with its benefits and remaining challenges.",
-                            "C. Why fossil fuels should be banned immediately.",
-                            "D. The daily routine of an energy engineer."
-                        ],
-                        correct: "B",
-                        explanation: "Ý chính của bài viết nói về sự chuyển dịch từ nhiên liệu hóa thạch sang năng lượng tái tạo, cùng các lợi ích và thách thức còn tồn tại (bao quát cả 4 đoạn)."
-                    },
-                    {
-                        id: 2,
-                        question: "The word \"them\" in paragraph 1 refers to ....................",
-                        options: [
-                            "A. fossil fuels",
-                            "B. vehicles",
-                            "C. scientists",
-                            "D. supplies"
-                        ],
-                        correct: "A",
-                        explanation: "\"burning them\" = việc đốt cháy chúng -> 'them' thay thế cho danh từ 'these fuels / fossil fuels' ở câu trước."
-                    },
-                    {
-                        id: 3,
-                        question: "According to paragraph 2, how do hydropower plants generate electricity?",
-                        options: [
-                            "A. By burning coal to heat water.",
-                            "B. By directing the energy of flowing rivers through turbines.",
-                            "C. By storing heat from underground rocks.",
-                            "D. By collecting rainwater in large tanks."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng ở đoạn 2: 'Hydropower plants, meanwhile, capture the energy of flowing rivers by directing it through turbines.'"
-                    },
-                    {
-                        id: 4,
-                        question: "The word \"outweigh\" in paragraph 3 is closest in meaning to ....................",
-                        options: [
-                            "A. are lighter than",
-                            "B. are greater than",
-                            "C. are equal to",
-                            "D. are unrelated to"
-                        ],
-                        correct: "B",
-                        explanation: "'outweigh' nghĩa là vượt trội hơn, lớn hơn so với -> đồng nghĩa với 'are greater than'."
-                    },
-                    {
-                        id: 5,
-                        question: "According to paragraph 3, what is one challenge associated with renewable energy?",
-                        options: [
-                            "A. It cannot produce electricity at all.",
-                            "B. Manufacturing solar panels and batteries requires mining rare minerals.",
-                            "C. It is illegal in most countries.",
-                            "D. It produces more carbon dioxide than fossil fuels."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng ở đoạn 3: 'manufacturing solar panels and batteries requires mining rare minerals...'"
-                    },
-                    {
-                        id: 6,
-                        question: "Which of the following best paraphrases the underlined sentence in paragraph 1?",
-                        options: [
-                            "A. Fossil fuels can be replaced almost instantly whenever needed.",
-                            "B. Since fossil fuels form over an extremely long time and cannot be quickly renewed, experts caution that they will eventually be used up.",
-                            "C. Scientists have found a new fossil fuel source that never runs out.",
-                            "D. Fossil fuels are non-renewable, but their supply is unlimited."
-                        ],
-                        correct: "B",
-                        explanation: "Câu gốc nói vì nhiên liệu hóa thạch mất hàng triệu năm để hình thành và không thể thay thế nhanh chóng nên các nhà khoa học cảnh báo sẽ cạn kiệt. Đáp án B diễn đạt lại chính xác nhất."
-                    },
-                    {
-                        id: 7,
-                        question: "The word \"fluctuate\" in paragraph 3 is opposite in meaning to ....................",
-                        options: [
-                            "A. remain stable",
-                            "B. change constantly",
-                            "C. increase gradually",
-                            "D. decrease slowly"
-                        ],
-                        correct: "A",
-                        explanation: "'fluctuate' có nghĩa là dao động, thay đổi -> Trái nghĩa (opposite) là 'remain stable' (giữ ổn định)."
-                    },
-                    {
-                        id: 8,
-                        question: "It can be inferred from the passage that achieving a successful transition to renewable energy ....................",
-                        options: [
-                            "A. depends only on building more solar farms",
-                            "B. will require continued innovation, cooperation, and public support",
-                            "C. is impossible due to technical limitations",
-                            "D. no longer requires government involvement"
-                        ],
-                        correct: "B",
-                        explanation: "Suy luận từ câu cuối đoạn 4: '...depend on continued technological innovation, international cooperation, and sustained public support...'"
-                    }
-                ]
-            },
+  function startGame() {
+    studentName = document.getElementById("student-name").value.trim();
+    studentClass = document.getElementById("student-class").value;
+    
+    if (!studentName || !studentClass) {
+      alert("Vui lòng điền đầy đủ Họ tên và Chọn lớp!");
+      return;
+    }
+    
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("game-screen").classList.remove("hidden");
+    loadQuestion();
+  }
 
-            passage2: {
-                title: "Đoạn Văn Mẫu 2 (Part 5 – 10 câu nâng cao)",
-                subtitle: "Nạn phá rừng và Đa dạng sinh học",
-                vocab: [
-                    { word: "deforestation", ipa: "/ˌdiːˌfɒrɪˈsteɪʃn/", type: "n", meaning: "nạn phá rừng", example: "Deforestation in the Amazon has accelerated over the past decade." },
-                    { word: "biodiversity", ipa: "/ˌbaɪoʊdaɪˈvɜːrsəti/", type: "n", meaning: "đa dạng sinh học", example: "Rainforests contain an extraordinary level of biodiversity." },
-                    { word: "habitat", ipa: "/ˈhæbɪtæt/", type: "n", meaning: "môi trường sống", example: "Logging destroys the natural habitat of countless species." },
-                    { word: "erosion", ipa: "/ɪˈroʊʒn/", type: "n", meaning: "sự xói mòn (đất)", example: "Without tree roots to hold it in place, soil erosion increases dramatically." },
-                    { word: "indigenous", ipa: "/ɪnˈdɪdʒənəs/", type: "adj", meaning: "bản địa, thổ dân", example: "Many indigenous communities depend directly on the forest for survival." },
-                    { word: "irreversible", ipa: "/ˌɪrɪˈvɜːrsəbl/", type: "adj", meaning: "không thể đảo ngược", example: "Some environmental damage caused by deforestation may be irreversible." },
-                    { word: "degradation", ipa: "/ˌdeɡrəˈdeɪʃn/", type: "n", meaning: "sự suy thoái, xuống cấp", example: "Poor farming practices can lead to serious soil degradation over time." },
-                    { word: "vulnerable", ipa: "/ˈvʌlnərəbl/", type: "adj", meaning: "dễ bị tổn thương, dễ ảnh hưởng", example: "Land without tree cover becomes more vulnerable to erosion and flooding." },
-                    { word: "intact", ipa: "/ɪnˈtækt/", type: "adj", meaning: "còn nguyên vẹn, chưa bị phá hủy", example: "Some organizations offer incentives to countries that keep forests intact." }
-                ],
-                textHtml: `
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 1]</span> Deforestation, the large-scale clearing of forests for agriculture, logging, and urban development, has become one of the most alarming environmental issues of our time. Every year, millions of hectares of forest — an area roughly the size of a small country — disappear across the globe, with tropical rainforests in South America, Africa, and Southeast Asia among the hardest hit. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[I]</span> Much of this destruction is driven by the growing global demand for timber, palm oil, soybeans, and cattle grazing land.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 2]</span> The consequences of this widespread destruction extend far beyond the loss of trees. Forests are home to more than half of the world's terrestrial biodiversity, and clearing them destroys the habitat of countless plant and animal species, many of which have not yet even been studied. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[II]</span> Furthermore, tree roots play a crucial role in holding soil together; once forests are removed, the land becomes far more <span class="bg-indigo-100 dark:bg-indigo-950 font-semibold px-1 rounded text-indigo-700 dark:text-indigo-300">vulnerable</span> to erosion, landslides, and flooding during heavy rains. Indigenous communities, who have relied on forests for food, medicine, and shelter for generations, are often displaced or lose their traditional way of life entirely.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 3]</span> Forests also act as one of the planet's most important carbon sinks, absorbing vast amounts of carbon dioxide from the atmosphere. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[III]</span> When trees are cut down and burned, this stored carbon is released back into the air, accelerating climate change rather than mitigating it. Scientists estimate that deforestation and forest degradation together account for roughly ten percent of global greenhouse gas emissions, making <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">it</span> one of the largest contributors to climate change after the burning of fossil fuels.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Đoạn 4]</span> Fortunately, a range of solutions is being explored to slow down deforestation. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[IV]</span> Some governments have introduced stricter logging regulations and expanded protected reserves, while international organizations offer financial incentives to countries that keep their forests <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">intact</span>. Consumers, too, can play a role by choosing products certified as sustainably sourced. <span class="underline decoration-emerald-500 decoration-2">While some cleared land can eventually be reforested, scientists caution that certain ecological losses, such as species extinction, are irreversible, meaning the damage can never be fully undone.</span> For this reason, many conservation organizations argue that protecting existing forests is far more effective — and far less costly — than attempting to reverse the damage after it has already been done.</p>
-                `,
-                questions: [
-                    {
-                        id: 9,
-                        question: "Which of the following is the most suitable title for the passage?",
-                        options: [
-                            "A. The History of Palm Oil Farming",
-                            "B. The Global Impact of Deforestation and Efforts to Prevent It",
-                            "C. How to Build a Sustainable House",
-                            "D. The Economics of the Timber Industry"
-                        ],
-                        correct: "B",
-                        explanation: "Tiêu đề phù hợp nhất là 'Tác động toàn cầu của nạn phá rừng và các nỗ lực ngăn chặn nó'."
-                    },
-                    {
-                        id: 10,
-                        question: "According to paragraph 1, what is largely driving deforestation?",
-                        options: [
-                            "A. A sudden decrease in forest fires",
-                            "B. Growing global demand for timber, palm oil, soybeans, and cattle grazing land",
-                            "C. Government bans on agriculture",
-                            "D. A worldwide shortage of farmland"
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 1: 'Much of this destruction is driven by the growing global demand for timber, palm oil, soybeans, and cattle grazing land.'"
-                    },
-                    {
-                        id: 11,
-                        question: "Where does the following sentence best fit: \"This means that entire ecosystems can vanish before researchers even have the chance to document them.\"",
-                        options: [
-                            "A. [I]",
-                            "B. [II]",
-                            "C. [III]",
-                            "D. [IV]"
-                        ],
-                        correct: "B",
-                        explanation: "Chèn vào vị trí [II] sau câu nói về việc phá rừng tiêu diệt môi trường sống của vô số loài thực và động vật mà nhiều loài trong đó còn chưa được nghiên cứu."
-                    },
-                    {
-                        id: 12,
-                        question: "According to paragraph 2, what happens to the land once forests are cleared?",
-                        options: [
-                            "A. It immediately turns into desert.",
-                            "B. It becomes more vulnerable to erosion, landslides, and flooding.",
-                            "C. It becomes safer for indigenous communities.",
-                            "D. It automatically regenerates new forests."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 2: '...the land becomes far more vulnerable to erosion, landslides, and flooding during heavy rains.'"
-                    },
-                    {
-                        id: 13,
-                        question: "The word \"vulnerable\" in paragraph 2 is opposite in meaning to ....................",
-                        options: [
-                            "A. resistant / protected",
-                            "B. weak",
-                            "C. exposed",
-                            "D. sensitive"
-                        ],
-                        correct: "A",
-                        explanation: "'vulnerable' (dễ tổn thương, sơ hở) -> Trái nghĩa là 'resistant / protected' (có khả năng chống chịu / được bảo vệ)."
-                    },
-                    {
-                        id: 14,
-                        question: "The word \"it\" in paragraph 3 refers to ....................",
-                        options: [
-                            "A. carbon",
-                            "B. climate change",
-                            "C. deforestation",
-                            "D. the atmosphere"
-                        ],
-                        correct: "C",
-                        explanation: "'making it one of the largest contributors...' -> 'it' ở đây thay thế cho chủ ngữ 'deforestation' (nạn phá rừng)."
-                    },
-                    {
-                        id: 15,
-                        question: "The word \"intact\" in paragraph 4 is closest in meaning to ....................",
-                        options: [
-                            "A. whole / undamaged",
-                            "B. broken",
-                            "C. temporary",
-                            "D. expensive"
-                        ],
-                        correct: "A",
-                        explanation: "'intact' có nghĩa là nguyên vẹn, không bị phá hủy = 'whole / undamaged'."
-                    },
-                    {
-                        id: 16,
-                        question: "Which of the following best paraphrases the underlined sentence in paragraph 4?",
-                        options: [
-                            "A. Cleared land can always be perfectly restored to its original state.",
-                            "B. Although some cleared land can be replanted, certain losses like species extinction can never be reversed.",
-                            "C. Species extinction can easily be reversed through reforestation.",
-                            "D. Scientists are certain that all deforestation damage will disappear naturally."
-                        ],
-                        correct: "B",
-                        explanation: "Câu gốc: 'Dù đất bị chặt phá có thể trồng rừng lại, các nhà khoa học cảnh báo những mất mát sinh thái như sự tuyệt chủng loài là không thể đảo ngược.' -> B đúng hoàn toàn."
-                    },
-                    {
-                        id: 17,
-                        question: "Which of the following is NOT true according to the passage?",
-                        options: [
-                            "A. Deforestation contributes to global greenhouse gas emissions.",
-                            "B. Indigenous communities can be displaced by deforestation.",
-                            "C. Some governments have introduced stricter logging regulations.",
-                            "D. All deforested land can be perfectly restored to its original condition."
-                        ],
-                        correct: "D",
-                        explanation: "Đáp án D sai vì bài viết ghi rõ 'certain ecological losses, such as species extinction, are irreversible' (không thể khôi phục hoàn toàn)."
-                    },
-                    {
-                        id: 18,
-                        question: "What can be inferred from the passage about the future of forest protection?",
-                        options: [
-                            "A. Long-term protection will likely require a combination of government regulation, international incentives, and responsible consumer choices.",
-                            "B. Deforestation will stop naturally without any intervention.",
-                            "C. Only consumers are responsible for solving the problem.",
-                            "D. Reforestation alone can fully undo all damage caused by deforestation."
-                        ],
-                        correct: "A",
-                        explanation: "Suy luận từ đoạn 4: Bảo vệ rừng lâu dài cần sự kết hợp giữa luật pháp chính phủ, chính sách quốc tế và lựa chọn tiêu dùng có trách nhiệm."
-                    }
-                ]
-            },
+  function loadQuestion() {
+    if (currentIndex >= vocabList.length) {
+      endGame();
+      return;
+    }
 
-            practice1: {
-                title: "Đoạn Văn Luyện Tập 1 (Part 4 – 8 câu)",
-                subtitle: "Lối sống Xanh & Dấu chân Carbon (Học sinh tự làm)",
-                vocab: [
-                    { word: "green living", ipa: "/ɡriːn ˈlɪvɪŋ/", type: "n", meaning: "lối sống xanh", example: "Green living helps minimize waste and reduce pollution." },
-                    { word: "carbon footprint", ipa: "/ˈkɑːrbən ˈfʊtprɪnt/", type: "n", meaning: "dấu chân carbon", example: "Walking to work can reduce your carbon footprint." },
-                    { word: "incandescent", ipa: "/ˌɪnkænˈdesnt/", type: "adj", meaning: "sợi đốt (bóng đèn)", example: "Replacing incandescent bulbs saves a lot of electricity." },
-                    { word: "appliance", ipa: "/əˈplaɪəns/", type: "n", meaning: "thiết bị gia dụng", example: "Turn off unused electrical appliances before leaving." },
-                    { word: "gradual", ipa: "/ˈɡrædʒuəl/", type: "adj", meaning: "dần dần, từ từ", example: "A gradual change is not enough to stop severe global warming." }
-                ],
-                textHtml: `
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Passage 1 - Paragraph 1]</span> In recent years, the concept of green living has gained widespread popularity as more people become aware of human impacts on the planet. Green living refers to a lifestyle that attempts to reduce an individual's or a society's use of the Earth's natural resources. One of the most effective ways to adopt green living is by minimizing one's carbon footprint, which measures the total amount of greenhouse gases generated by daily human activities such as transport, energy consumption, and food choices.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Paragraph 2]</span> Small daily habits can make a considerable difference. Choosing to walk, cycle, or use public transport instead of driving a private car significantly <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">cuts down on</span> exhaust emissions. Likewise, switching off unused electrical appliances and replacing incandescent bulbs with energy-efficient LED lights can lower household electricity consumption. Many families are also learning to apply the 3Rs principle — reduce, reuse, and recycle — as a practical guideline for managing everyday waste. <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">They</span> can start with small steps, such as sorting plastic from organic waste at home.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Paragraph 3]</span> Governments and businesses are playing an increasingly important role as well. Several countries have begun offering tax incentives to companies that invest in renewable energy sources such as solar and wind power. However, environmentalists warn that this transition must not remain a <span class="bg-indigo-100 dark:bg-indigo-950 font-semibold px-1 rounded text-indigo-700 dark:text-indigo-300">gradual</span> process; <span class="underline decoration-emerald-500 decoration-2">without urgent and large-scale action, greenhouse gas emissions will continue to rise faster than ecosystems can adapt.</span> Ultimately, protecting the environment requires cooperation between individuals, communities, and policymakers at every level.</p>
-                `,
-                questions: [
-                    {
-                        id: 19,
-                        question: "What is the main idea of the passage?",
-                        options: [
-                            "A. The history of renewable energy technology.",
-                            "B. How individuals, communities, and governments can work together to reduce carbon footprints and protect the environment.",
-                            "C. Why private cars should be completely banned.",
-                            "D. The process of manufacturing energy-efficient LED lights."
-                        ],
-                        correct: "B",
-                        explanation: "Ý chính của bài là sự hợp tác giữa cá nhân, cộng đồng và chính phủ để giảm dấu chân carbon và bảo vệ môi trường."
-                    },
-                    {
-                        id: 20,
-                        question: "The word \"They\" in paragraph 2 refers to ....................",
-                        options: [
-                            "A. small daily habits",
-                            "B. private cars",
-                            "C. families",
-                            "D. LED lights"
-                        ],
-                        correct: "C",
-                        explanation: "'Many families are learning... They can start...' -> 'They' thay thế cho 'families'."
-                    },
-                    {
-                        id: 21,
-                        question: "According to paragraph 2, how can individuals reduce exhaust emissions?",
-                        options: [
-                            "A. By purchasing an electric vehicle immediately.",
-                            "B. By walking, cycling, or using public transport instead of driving.",
-                            "C. By replacing all household appliances every year.",
-                            "D. By avoiding the use of public transport."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 2: 'Choosing to walk, cycle, or use public transport instead of driving a private car...'"
-                    },
-                    {
-                        id: 22,
-                        question: "The phrase \"cuts down on\" in paragraph 2 is closest in meaning to ....................",
-                        options: [
-                            "A. increases",
-                            "B. reduces",
-                            "C. measures",
-                            "D. produces"
-                        ],
-                        correct: "B",
-                        explanation: "'cuts down on' = cắt giảm = 'reduces'."
-                    },
-                    {
-                        id: 23,
-                        question: "According to paragraph 3, how are some governments encouraging renewable energy?",
-                        options: [
-                            "A. By banning private car use entirely.",
-                            "B. By offering tax incentives to companies that invest in renewable energy.",
-                            "C. By increasing electricity prices for everyone.",
-                            "D. By reducing funding for environmental research."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 3: 'offering tax incentives to companies that invest in renewable energy sources...'"
-                    },
-                    {
-                        id: 24,
-                        question: "Which of the following best paraphrases the underlined sentence in paragraph 3?",
-                        options: [
-                            "A. Environmentalists believe slow, steady changes are sufficient to protect ecosystems.",
-                            "B. Experts caution that swift, extensive measures are necessary, or emissions will outpace ecosystems' ability to cope.",
-                            "C. Ecosystems are able to adapt faster than greenhouse gases can increase.",
-                            "D. Governments have already achieved large-scale emission reductions."
-                        ],
-                        correct: "B",
-                        explanation: "Câu gốc cảnh báo nếu không có hành động khẩn cấp và quy mô lớn, lượng khí thải sẽ tăng nhanh hơn khả năng thích nghi của hệ sinh thái."
-                    },
-                    {
-                        id: 25,
-                        question: "The word \"gradual\" in paragraph 3 is opposite in meaning to ....................",
-                        options: [
-                            "A. sudden / abrupt",
-                            "B. slow",
-                            "C. steady",
-                            "D. continuous"
-                        ],
-                        correct: "A",
-                        explanation: "'gradual' (dần dần, từ từ) -> Trái nghĩa là 'sudden / abrupt' (đột ngột, tức thì)."
-                    },
-                    {
-                        id: 26,
-                        question: "It can be inferred from the passage that solving environmental problems ....................",
-                        options: [
-                            "A. depends solely on government policy without individual effort",
-                            "B. requires combined effort from individuals, businesses, and governments",
-                            "C. is no longer necessary once companies adopt renewable energy",
-                            "D. can be achieved quickly without any long-term commitment"
-                        ],
-                        correct: "B",
-                        explanation: "Suy luận từ câu cuối bài: 'protecting the environment requires cooperation between individuals, communities, and policymakers...'"
-                    }
-                ]
-            },
+    document.getElementById("progress").innerText = `Câu: ${currentIndex + 1}/${vocabList.length}`;
+    document.getElementById("score-text").innerText = `Điểm: ${score}`;
+    document.getElementById("hint-text").innerText = "Gợi ý: " + vocabList[currentIndex].hint;
 
-            practice2: {
-                title: "Đoạn Văn Luyện Tập 2 (Part 5 – 10 câu nâng cao)",
-                subtitle: "Ô Nhiễm Rác Thải Nhựa Đại Dương (Học sinh tự làm)",
-                vocab: [
-                    { word: "microplastic", ipa: "/ˈmaɪkroʊˌplæstɪk/", type: "n", meaning: "hạt vi nhựa", example: "Microplastics are tiny plastic pieces smaller than 5 millimeters." },
-                    { word: "resilient", ipa: "/rɪˈzɪliənt/", type: "adj", meaning: "kiên cường, bền vững", example: "We need a resilient solution to solve ocean pollution." },
-                    { word: "unprecedented", ipa: "/ʌnˈpresɪdentɪd/", type: "adj", meaning: "chưa từng có, khác thường", example: "Global problems require unprecedented international cooperation." }
-                ],
-                textHtml: `
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Passage 2 - Paragraph 1]</span> Plastic pollution has become one of the most pressing environmental challenges of the twenty-first century. Every year, an estimated eight million tonnes of plastic waste enter the world's oceans, much of it originating from mismanaged waste on land. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[I]</span> Once in the water, larger plastic items such as bottles and bags gradually break down into microplastics, tiny fragments smaller than five millimetres. Once these fragments have formed, <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">they</span> are almost impossible to remove from marine environments.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Paragraph 2]</span> These microplastics pose a serious threat to marine ecosystems. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[II]</span> Fish, seabirds, and other marine animals often mistake microplastics for food, which can cause internal injuries, malnutrition, and even death. Scientists have also discovered microplastics inside commercial seafood, raising concerns that humans may unknowingly be consuming plastic particles through their diet. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[III]</span> Beyond marine life, the accumulation of plastic debris damages coastal tourism and fishing industries, both of which rely heavily on clean, healthy oceans.</p>
-                    
-                    <p class="mb-4"><span class="font-bold text-emerald-600 dark:text-emerald-400">[Paragraph 3]</span> In response, governments, businesses, and environmental organizations worldwide have started introducing measures to curb plastic pollution. <span class="text-xs bg-slate-200 dark:bg-slate-700 font-bold px-1.5 py-0.5 rounded text-emerald-700 dark:text-emerald-300 mr-1">[IV]</span> Several countries have banned single-use plastic bags and straws, while others have invested in advanced recycling technologies capable of processing ocean-bound plastic waste. Meanwhile, grassroots movements continue to organize beach cleanups and public awareness campaigns, encouraging individuals to adopt more sustainable consumption habits. Although these efforts mark meaningful progress, experts agree that a truly <span class="bg-indigo-100 dark:bg-indigo-950 font-semibold px-1 rounded text-indigo-700 dark:text-indigo-300">resilient</span> solution will require <span class="bg-amber-200 dark:bg-amber-900/60 font-semibold px-1 rounded">unprecedented</span> cooperation between nations to reduce plastic production at its source.</p>
-                `,
-                questions: [
-                    {
-                        id: 27,
-                        question: "Which of the following is the most suitable title for the passage?",
-                        options: [
-                            "A. The History of Commercial Fishing Industries",
-                            "B. The Global Crisis of Ocean Plastic Pollution and Efforts to Combat It",
-                            "C. How to Recycle Paper and Glass at Home",
-                            "D. The Benefits of Coastal Tourism in Southeast Asia"
-                        ],
-                        correct: "B",
-                        explanation: "Tiêu đề bao quát bài là 'Cuộc khủng hoảng ô nhiễm nhựa đại dương toàn cầu và nỗ lực chống lại nó'."
-                    },
-                    {
-                        id: 28,
-                        question: "According to paragraph 1, roughly how much plastic waste enters the oceans each year?",
-                        options: [
-                            "A. About one million tonnes",
-                            "B. About eight million tonnes",
-                            "C. About eighteen million tonnes",
-                            "D. About eighty million tonnes"
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 1: 'eight million tonnes of plastic waste enter the world's oceans'."
-                    },
-                    {
-                        id: 29,
-                        question: "Where does the following sentence best fit: \"This includes packaging, fishing gear, and single-use items that are carelessly discarded or improperly disposed of.\"",
-                        options: [
-                            "A. [I]",
-                            "B. [II]",
-                            "C. [III]",
-                            "D. [IV]"
-                        ],
-                        correct: "A",
-                        explanation: "Chèn vào vị trí [I] sau câu nói về rác thải nhựa trên đất liền bị quản lý kém."
-                    },
-                    {
-                        id: 30,
-                        question: "According to paragraph 2, what happens when marine animals mistake microplastics for food?",
-                        options: [
-                            "A. They quickly digest and expel the plastic safely.",
-                            "B. They may suffer internal injuries, malnutrition, or even death.",
-                            "C. They avoid eating for the rest of their lives.",
-                            "D. They pass the plastic on to their offspring only."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 2: 'cause internal injuries, malnutrition, and even death.'"
-                    },
-                    {
-                        id: 31,
-                        question: "The word \"resilient\" in paragraph 3 is closest in meaning to ....................",
-                        options: [
-                            "A. fragile",
-                            "B. durable / tough",
-                            "C. temporary",
-                            "D. optional"
-                        ],
-                        correct: "B",
-                        explanation: "'resilient' (bền vững, kiên cường) đồng nghĩa với 'durable / tough'."
-                    },
-                    {
-                        id: 32,
-                        question: "The word \"they\" in paragraph 1 refers to ....................",
-                        options: [
-                            "A. bottles and bags",
-                            "B. microplastics",
-                            "C. marine environments",
-                            "D. larger plastic items"
-                        ],
-                        correct: "B",
-                        explanation: "'Once these fragments have formed, they...' -> 'they' chỉ các mảnh vi nhựa ('microplastics / fragments')."
-                    },
-                    {
-                        id: 33,
-                        question: "According to paragraph 3, what measures have some governments taken against plastic pollution?",
-                        options: [
-                            "A. Increasing the price of seafood nationwide.",
-                            "B. Banning single-use plastic bags and straws, and investing in advanced recycling technologies.",
-                            "C. Closing all coastal tourism areas permanently.",
-                            "D. Reducing the number of marine research programs."
-                        ],
-                        correct: "B",
-                        explanation: "Dẫn chứng đoạn 3: 'banned single-use plastic bags and straws, while others have invested in advanced recycling technologies...'"
-                    },
-                    {
-                        id: 34,
-                        question: "The word \"unprecedented\" in paragraph 3 is closest in meaning to ....................",
-                        options: [
-                            "A. previously experienced",
-                            "B. never seen before / extraordinary",
-                            "C. insufficient",
-                            "D. temporary"
-                        ],
-                        correct: "B",
-                        explanation: "'unprecedented' = chưa từng có tiền lệ = 'never seen before / extraordinary'."
-                    },
-                    {
-                        id: 35,
-                        question: "Which of the following is NOT true according to the passage?",
-                        options: [
-                            "A. Plastic pollution damages coastal tourism and fishing industries.",
-                            "B. Marine animals may mistake microplastics for food.",
-                            "C. Some countries have banned single-use plastic bags.",
-                            "D. Microplastics are easily and quickly removed from ocean water once they form."
-                        ],
-                        correct: "D",
-                        explanation: "Đáp án D sai vì đoạn 1 ghi 'they are almost impossible to remove from marine environments' (gần như không thể loại bỏ)."
-                    },
-                    {
-                        id: 36,
-                        question: "What can be inferred from the passage about solving the plastic pollution crisis?",
-                        options: [
-                            "A. The problem will resolve itself once beach cleanups increase.",
-                            "B. Long-term success will depend on strong international cooperation to cut plastic production at its source.",
-                            "C. Only wealthy nations are responsible for causing ocean plastic pollution.",
-                            "D. Recycling alone can fully eliminate the problem without further action."
-                        ],
-                        correct: "B",
-                        explanation: "Suy luận từ câu cuối đoạn 3: Thành công lâu dài phụ thuộc vào sự hợp tác quốc tế mạnh mẽ để cắt giảm sản xuất nhựa ngay từ nguồn."
-                    }
-                ]
-            }
-        };
+    let targetWord = vocabList[currentIndex].word.replace(/\s+/g, ''); // Bỏ khoảng trắng nếu có
+    userSelection = [];
+    
+    // Xáo trộn chữ cái
+    currentScrambled = targetWord.split('').map((char, id) => ({ char, id })).sort(() => Math.random() - 0.5);
+    renderBoxes();
+  }
 
-        // Global State Variables
-        let currentTab = 'passage1';
-        let userAnswers = {}; // { qId: optionLetter }
-        let currentFontSizeLevel = 0; // -1, 0, 1, 2
-        let timerSeconds = 300;
-        let timerInterval = null;
-        let isTimerRunning = false;
+  function renderBoxes() {
+    const answerBox = document.getElementById("answer-box");
+    const scrambleBox = document.getElementById("scramble-box");
+    
+    answerBox.innerHTML = "";
+    scrambleBox.innerHTML = "";
 
-        // Speech Synthesis Audio Function
-        function speakText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // Stop any ongoing speech
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US';
-                
-                const rateSelect = document.getElementById('speechRateSelect');
-                utterance.rate = parseFloat(rateSelect ? rateSelect.value : 1.0);
-                
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Trình duyệt của bạn không hỗ trợ tính năng phát âm audio.");
-            }
-        }
+    // Hiển thị các chữ cái đã chọn
+    userSelection.forEach((item, index) => {
+      let btn = document.createElement("div");
+      btn.className = "btn-letter btn-answer";
+      btn.innerText = item.char;
+      btn.onclick = () => deselectLetter(index);
+      answerBox.appendChild(btn);
+    });
 
-        // Switch Section Tabs
-        function switchTab(tabKey) {
-            currentTab = tabKey;
-            
-            // Update active state of top tabs
-            document.querySelectorAll('.nav-tab').forEach(btn => {
-                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
-                btn.classList.add('text-emerald-100', 'hover:bg-emerald-700/60');
-            });
-            const activeBtn = document.getElementById(`tab-${tabKey}`);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
-                activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-700/60');
-            }
+    // Hiển thị các chữ cái chưa chọn
+    currentScrambled.forEach((item) => {
+      let btn = document.createElement("div");
+      btn.className = "btn-letter";
+      if (userSelection.some(selected => selected.id === item.id)) {
+        btn.classList.add("used");
+      }
+      btn.innerText = item.char;
+      btn.onclick = () => selectLetter(item);
+      scrambleBox.appendChild(btn);
+    });
 
-            // Render view
-            if (tabKey === 'summary') {
-                renderSummaryView();
-            } else {
-                renderLessonView(tabKey);
-            }
-        }
+    // Kiểm tra đáp án khi đã điền đủ số chữ cái
+    let targetWord = vocabList[currentIndex].word.replace(/\s+/g, '');
+    if (userSelection.length === targetWord.length) {
+      checkAnswer();
+    }
+  }
 
-        // Render Lesson View (Split Screen)
-        function renderLessonView(key) {
-            const data = lessonData[key];
-            const container = document.getElementById('contentContainer');
+  function selectLetter(item) {
+    userSelection.push(item);
+    renderBoxes();
+  }
 
-            // Construct Vocabulary Header HTML
-            let vocabHtml = '';
-            if (data.vocab && data.vocab.length > 0) {
-                vocabHtml = `
-                    <div class="mb-4 bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-700">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-base font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
-                                <i class="fa-solid fa-spell-check text-emerald-500"></i>
-                                TỪ VỰNG CẦN NẮM TRƯỚC KHI ĐỌC (${data.vocab.length} TỪ)
-                            </h3>
-                            <span class="text-xs text-slate-500 dark:text-slate-400"><i class="fa-solid fa-volume-high"></i> Bấm biểu tượng loa để nghe</span>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1">
-                            ${data.vocab.map(v => `
-                                <div class="bg-slate-50 dark:bg-slate-900/70 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 flex items-start justify-between group hover:border-emerald-300 dark:hover:border-emerald-700 transition">
-                                    <div class="flex-1 pr-2">
-                                        <div class="flex items-baseline gap-2">
-                                            <span class="font-bold text-emerald-800 dark:text-emerald-300 text-sm">${v.word}</span>
-                                            <span class="text-xs text-slate-400 italic">${v.ipa}</span>
-                                            <span class="text-[10px] bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-1 rounded uppercase font-semibold">${v.type}</span>
-                                        </div>
-                                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">${v.meaning}</div>
-                                        <div class="text-[11px] text-slate-500 dark:text-slate-400 italic mt-1 line-clamp-1">"${v.example}"</div>
-                                    </div>
-                                    <button onclick="speakText('${v.word}. ${v.example.replace(/'/g, "\\'")}')" class="text-emerald-600 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-200 p-1.5 rounded-md hover:bg-emerald-100 dark:hover:bg-slate-800 transition" title="Nghe âm thanh">
-                                        <i class="fa-solid fa-volume-high text-sm"></i>
-                                    </button>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
+  function deselectLetter(index) {
+    userSelection.splice(index, 1);
+    renderBoxes();
+  }
 
-            // Questions HTML
-            const questionsHtml = data.questions.map((q, index) => {
-                const userAns = userAnswers[q.id];
-                const isAnswered = userAns !== undefined;
-                
-                return `
-                    <div id="question-card-${q.id}" class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-700 mb-4 transition">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <span class="font-bold text-emerald-700 dark:text-emerald-400 text-sm bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                                Question ${q.id}
-                            </span>
-                            <span id="status-badge-${q.id}" class="text-xs px-2 py-0.5 rounded font-medium ${isAnswered ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400'}">
-                                ${isAnswered ? 'Đã chọn: ' + userAns : 'Chưa làm'}
-                            </span>
-                        </div>
-                        <p class="font-semibold text-slate-800 dark:text-slate-100 text-sm mb-3">${q.question}</p>
-                        
-                        <div class="space-y-2 mb-3">
-                            ${q.options.map(opt => {
-                                const letter = opt.trim().charAt(0);
-                                const isSelected = userAns === letter;
-                                return `
-                                    <button onclick="selectOption(${q.id}, '${letter}')" 
-                                        class="w-full text-left p-2.5 rounded-lg border text-xs sm:text-sm font-medium transition flex items-center justify-between
-                                        ${isSelected ? 'bg-emerald-50 dark:bg-emerald-950/80 border-emerald-500 text-emerald-800 dark:text-emerald-200 shadow-sm' : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}">
-                                        <span>${opt}</span>
-                                        ${isSelected ? '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>' : ''}
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
+  function resetCurrentWord() {
+    userSelection = [];
+    renderBoxes();
+  }
 
-                        <!-- Answer Feedback & Explanation -->
-                        <div id="explanation-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs bg-slate-100 dark:bg-slate-900 border-l-4 border-emerald-500">
-                            <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">
-                                <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Đáp án đúng: ${q.correct}
-                            </div>
-                            <div class="text-slate-600 dark:text-slate-300 leading-relaxed">${q.explanation}</div>
-                        </div>
+  function checkAnswer() {
+    let currentAttempt = userSelection.map(i => i.char).join('');
+    let targetWord = vocabList[currentIndex].word.replace(/\s+/g, '');
 
-                        <div class="flex justify-end mt-2">
-                            <button onclick="toggleExplanation(${q.id})" class="text-xs text-emerald-600 hover:text-emerald-800 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                                <i class="fa-solid fa-key"></i>
-                                <span>Xem đáp án & Giải thích</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+    if (currentAttempt === targetWord) {
+      score++;
+      currentIndex++;
+      setTimeout(() => {
+        alert("Chính xác! 🎉");
+        loadQuestion();
+      }, 200);
+    } else {
+      setTimeout(() => {
+        alert("Chưa đúng rồi, hãy thử lại!");
+        resetCurrentWord();
+      }, 200);
+    }
+  }
 
-            // Assemble Split Screen Layout
-            container.innerHTML = `
-                <div class="h-full flex flex-col">
-                    <!-- Title Bar -->
-                    <div class="mb-3 flex flex-wrap items-center justify-between bg-white dark:bg-slate-800 p-3 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-400">${data.title}</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">${data.subtitle}</p>
-                        </div>
-                        <div class="flex items-center gap-2 mt-2 sm:mt-0">
-                            <button onclick="checkAllAnswers('${key}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-check-double"></i>
-                                <span>Nộp bài & Kiểm tra</span>
-                            </button>
-                        </div>
-                    </div>
+  function endGame() {
+    document.getElementById("game-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("final-score").innerText = score;
 
-                    <!-- Split Screen 2 Columns -->
-                    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-hidden">
-                        
-                        <!-- LEFT COLUMN: Passage & Vocabulary (6 Columns on LG) -->
-                        <div class="lg:col-span-6 h-full flex flex-col overflow-hidden">
-                            <div class="flex-1 overflow-y-auto pr-2">
-                                ${vocabHtml}
+    sendDataToGoogleSheet();
+  }
 
-                                <div class="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-700">
-                                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-slate-700">
-                                        <span class="text-xs font-bold tracking-wider text-slate-400 uppercase">
-                                            <i class="fa-solid fa-file-lines text-emerald-500 mr-1"></i> BÀI ĐỌC HIỂU
-                                        </span>
-                                        <button onclick="speakPassageText('${key}')" class="text-xs bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition flex items-center gap-1">
-                                            <i class="fa-solid fa-volume-high"></i> Đọc toàn bài
-                                        </button>
-                                    </div>
-                                    <div id="passageTextContent" class="passage-body text-slate-800 dark:text-slate-200 font-normal leading-relaxed text-size-base">
-                                        ${data.textHtml}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  function sendDataToGoogleSheet() {
+    const payload = {
+      fullname: studentName,
+      classname: studentClass,
+      score: score + "/10"
+    };
 
-                        <!-- RIGHT COLUMN: Questions (6 Columns on LG) -->
-                        <div class="lg:col-span-6 h-full flex flex-col overflow-hidden">
-                            <div class="bg-emerald-50/50 dark:bg-slate-800/50 p-2 rounded-xl mb-2 flex items-center justify-between border border-emerald-100 dark:border-slate-700">
-                                <span class="text-xs font-bold text-slate-600 dark:text-slate-300 ml-2">
-                                    <i class="fa-solid fa-circle-question text-emerald-600 mr-1"></i> CÂU HỎI TRẮC NGHIỆM
-                                </span>
-                                <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-white dark:bg-slate-900 px-2 py-0.5 rounded shadow-sm">
-                                    ${data.questions.length} câu hỏi
-                                </span>
-                            </div>
-                            <div class="flex-1 overflow-y-auto pr-2">
-                                ${questionsHtml}
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            `;
-
-            // Re-apply Font size styling
-            applyFontSize();
-        }
-
-        // Select Answer Option
-        function selectOption(questionId, letter) {
-            userAnswers[questionId] = letter;
-            
-            // Update badge text
-            const badge = document.getElementById(`status-badge-${questionId}`);
-            if (badge) {
-                badge.innerText = `Đã chọn: ${letter}`;
-                badge.className = "text-xs px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200";
-            }
-
-            // Refresh question container options UI
-            // Find option buttons inside question card
-            const card = document.getElementById(`question-card-${questionId}`);
-            if (card) {
-                const buttons = card.querySelectorAll('button[onclick^="selectOption"]');
-                buttons.forEach(btn => {
-                    const btnLetter = btn.getAttribute('onclick').match(/'([A-Z])'/)[1];
-                    if (btnLetter === letter) {
-                        btn.className = "w-full text-left p-2.5 rounded-lg border text-xs sm:text-sm font-medium transition flex items-center justify-between bg-emerald-50 dark:bg-emerald-950/80 border-emerald-500 text-emerald-800 dark:text-emerald-200 shadow-sm";
-                        btn.innerHTML = `<span>${btn.innerText}</span> <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>`;
-                    } else {
-                        btn.className = "w-full text-left p-2.5 rounded-lg border text-xs sm:text-sm font-medium transition flex items-center justify-between bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300";
-                        btn.innerHTML = `<span>${btn.innerText}</span>`;
-                    }
-                });
-            }
-        }
-
-        // Toggle Single Explanation Visibility
-        function toggleExplanation(qId) {
-            const expDiv = document.getElementById(`explanation-${qId}`);
-            if (expDiv) {
-                expDiv.classList.toggle('hidden');
-            }
-        }
-
-        // Check All Answers in Current Tab
-        function checkAllAnswers(tabKey) {
-            const questions = lessonData[tabKey].questions;
-            let correctCount = 0;
-
-            questions.forEach(q => {
-                const expDiv = document.getElementById(`explanation-${q.id}`);
-                if (expDiv) expDiv.classList.remove('hidden');
-
-                const userAns = userAnswers[q.id];
-                const card = document.getElementById(`question-card-${q.id}`);
-                const badge = document.getElementById(`status-badge-${q.id}`);
-
-                if (userAns === q.correct) {
-                    correctCount++;
-                    if (card) card.className = "bg-emerald-50/50 dark:bg-emerald-950/30 rounded-xl p-4 shadow-sm border-2 border-emerald-500 mb-4 transition";
-                    if (badge) {
-                        badge.innerText = `ĐÚNG ✓ (${q.correct})`;
-                        badge.className = "text-xs px-2 py-0.5 rounded font-bold bg-emerald-600 text-white";
-                    }
-                } else {
-                    if (card) card.className = "bg-rose-50/50 dark:bg-rose-950/30 rounded-xl p-4 shadow-sm border-2 border-rose-400 mb-4 transition";
-                    if (badge) {
-                        badge.innerText = userAns ? `SAI ✗ (Đáp án: ${q.correct})` : `CHƯA LÀM (Đáp án: ${q.correct})`;
-                        badge.className = "text-xs px-2 py-0.5 rounded font-bold bg-rose-600 text-white";
-                    }
-                }
-            });
-
-            alert(`Kết quả làm bài: Đúng ${correctCount}/${questions.length} câu!`);
-        }
-
-        // Speak Passage Text
-        function speakPassageText(key) {
-            const rawText = lessonData[key].textHtml.replace(/<[^>]*>/g, '');
-            speakText(rawText);
-        }
-
-        // Render Summary & Answer Matrix View
-        function renderSummaryView() {
-            const container = document.getElementById('contentContainer');
-            
-            // Calculate total stats
-            let totalQuestions = 0;
-            let answeredCount = 0;
-            let correctCount = 0;
-
-            const allSections = ['passage1', 'passage2', 'practice1', 'practice2'];
-            
-            allSections.forEach(secKey => {
-                lessonData[secKey].questions.forEach(q => {
-                    totalQuestions++;
-                    if (userAnswers[q.id] !== undefined) {
-                        answeredCount++;
-                        if (userAnswers[q.id] === q.correct) {
-                            correctCount++;
-                        }
-                    }
-                });
-            });
-
-            const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
-
-            container.innerHTML = `
-                <div class="h-full overflow-y-auto pr-2">
-                    <!-- Dashboard Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Số câu đã làm</p>
-                                <h3 class="text-2xl font-black text-slate-800 dark:text-slate-100">${answeredCount} / ${totalQuestions}</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-list-check"></i>
-                            </div>
-                        </div>
-
-                        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Số câu trả lời đúng</p>
-                                <h3 class="text-2xl font-black text-emerald-600 dark:text-emerald-400">${correctCount} câu</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-circle-check"></i>
-                            </div>
-                        </div>
-
-                        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tỷ lệ chính xác</p>
-                                <h3 class="text-2xl font-black text-amber-500">${scorePercent}%</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Full Answer Key Tables -->
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm mb-6">
-                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-table text-emerald-600"></i> BẢNG ĐÁP ÁN TOÀN BỘ BÀI HỌC (36 CÂU)
-                        </h3>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            ${allSections.map(secKey => {
-                                const sec = lessonData[secKey];
-                                return `
-                                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-                                        <div class="bg-slate-100 dark:bg-slate-900 px-4 py-2.5 font-bold text-xs text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
-                                            ${sec.title}
-                                        </div>
-                                        <div class="p-3 grid grid-cols-2 gap-2">
-                                            ${sec.questions.map(q => {
-                                                const userAns = userAnswers[q.id];
-                                                const isCorrect = userAns === q.correct;
-                                                return `
-                                                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 text-xs">
-                                                        <span class="font-bold text-slate-600 dark:text-slate-400">Câu ${q.id}:</span>
-                                                        <span class="font-black text-emerald-600 dark:text-emerald-400">Đáp án ${q.correct}</span>
-                                                        <span class="${userAns ? (isCorrect ? 'text-emerald-600 font-bold' : 'text-rose-500 font-bold') : 'text-slate-400'}">
-                                                            ${userAns ? `(Bạn chọn: ${userAns})` : '(Chưa làm)'}
-                                                        </span>
-                                                    </div>
-                                                `;
-                                            }).join('')}
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Font Size Adjuster
-        function changeFontSize(delta) {
-            currentFontSizeLevel = Math.max(-1, Math.min(2, currentFontSizeLevel + delta));
-            applyFontSize();
-        }
-
-        function resetFontSize() {
-            currentFontSizeLevel = 0;
-            applyFontSize();
-        }
-
-        function applyFontSize() {
-            const bodyDiv = document.getElementById('passageTextContent');
-            if (!bodyDiv) return;
-
-            bodyDiv.classList.remove('text-size-sm', 'text-size-base', 'text-size-lg', 'text-size-xl');
-            
-            switch (currentFontSizeLevel) {
-                case -1: bodyDiv.classList.add('text-size-sm'); break;
-                case 0:  bodyDiv.classList.add('text-size-base'); break;
-                case 1:  bodyDiv.classList.add('text-size-lg'); break;
-                case 2:  bodyDiv.classList.add('text-size-xl'); break;
-            }
-        }
-
-        // Classroom Countdown Timer
-        function toggleTimer() {
-            if (isTimerRunning) {
-                clearInterval(timerInterval);
-                isTimerRunning = false;
-                document.getElementById('timerBtn').classList.replace('bg-rose-500', 'bg-amber-500');
-            } else {
-                isTimerRunning = true;
-                document.getElementById('timerBtn').classList.replace('bg-amber-500', 'bg-rose-500');
-                timerInterval = setInterval(() => {
-                    if (timerSeconds > 0) {
-                        timerSeconds--;
-                        updateTimerDisplay();
-                    } else {
-                        clearInterval(timerInterval);
-                        isTimerRunning = false;
-                        alert("Hết giờ làm bài!");
-                    }
-                }, 1000);
-            }
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            timerSeconds = 300; // 5 minutes
-            updateTimerDisplay();
-            const btn = document.getElementById('timerBtn');
-            if (btn) btn.classList.replace('bg-rose-500', 'bg-amber-500');
-        }
-
-        function updateTimerDisplay() {
-            const mins = Math.floor(timerSeconds / 60);
-            const secs = timerSeconds % 60;
-            const display = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-            const el = document.getElementById('timerDisplay');
-            if (el) el.innerText = display;
-        }
-
-        // Dark Mode Toggle
-        function toggleDarkMode() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            const icon = document.getElementById('darkModeIcon');
-            if (icon) {
-                icon.className = isDark ? "fa-solid fa-sun text-base" : "fa-solid fa-moon text-base";
-            }
-        }
-
-        // Initialize App on window load
-        window.onload = function() {
-            switchTab('passage1');
-        };
-    </script>
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      document.getElementById("sending-status").innerText = "Đã tự động gửi kết quả thành công cho Giáo viên! ✅";
+      document.getElementById("sending-status").style.color = "#16a34a";
+    })
+    .catch(err => {
+      document.getElementById("sending-status").innerText = "Lỗi gửi điểm. Hãy chụp màn hình báo Giáo viên nhé!";
+      document.getElementById("sending-status").style.color = "#dc2626";
+    });
+  }
+</script>
 </body>
 </html>
